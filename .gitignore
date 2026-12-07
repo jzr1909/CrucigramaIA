@@ -1,0 +1,25 @@
+# Entorno virtual
+.venv/
+
+# Archivos de Python
+__pycache__/
+*.pyc
+
+# Credenciales
+.env
+
+# Pruebas
+.pytest_cache/
+
+# Archivos temporales
+*.tmp
+
+# Registros de ejecución
+logs/*
+
+# Archivos generados
+salidas/*
+
+# Configuración del editor
+.vscode/
+.idea/
