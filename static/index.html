@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CrucigramIA</title>
+
+    <link rel="stylesheet"
+          href="/static/styles.css">
+
+    <script src="/static/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="marca">Crucigram<span>IA</span></div>
+        <span class="etiqueta">Generador educativo</span>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion">
+
+            <p class="superior">APRENDIZAJE INTERACTIVO</p>
+
+            <h1>Convierte información en conocimiento.</h1>
+
+            <p>
+                Genera crucigramas educativos a partir
+                de documentos y audios utilizando
+                inteligencia artificial.
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Crear crucigrama</h2>
+
+            <p class="descripcion">
+                Carga los archivos y configura tu actividad.
+            </p>
+
+            <form id="formulario">
+
+                <div class="archivos">
+
+                    <label class="campo-archivo">
+
+                        <strong>Documento PDF</strong>
+
+                        <span>Máximo 10 MB</span>
+
+                        <input type="file"
+                               id="pdf"
+                               name="pdf"
+                               accept=".pdf"
+                               required>
+
+                    </label>
+
+                    <label class="campo-archivo">
+
+                        <strong>Audio MP3</strong>
+
+                        <span>Máximo 10 MB</span>
+
+                        <input type="file"
+                               id="mp3"
+                               name="mp3"
+                               accept=".mp3"
+                               required>
+
+                    </label>
+
+                </div>
+
+                <div class="configuracion">
+
+                    <label>
+
+                        Nivel de dificultad
+
+                        <select id="dificultad"
+                                name="dificultad">
+
+                            <option value="basico">Básico</option>
+
+                            <option value="medio">Medio</option>
+
+                            <option value="avanzado">
+                                Avanzado
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Cantidad de palabras
+
+                        <input type="number"
+                               id="cantidad"
+                               name="cantidad_palabras"
+                               min="8"
+                               max="12"
+                               value="8"
+                               required>
+
+                    </label>
+
+                </div>
+
+                <p id="reglas" class="ayuda"></p>
+
+                <button type="submit" id="generar">
+                    Generar crucigrama
+                </button>
+
+            </form>
+
+            <section id="proceso" hidden>
+
+                <div class="cargando"></div>
+
+                <h3>Generando crucigrama...</h3>
+
+                <p>
+                    El sistema está procesando los archivos.
+                    Esto puede tardar varios minutos.
+                </p>
+
+            </section>
+
+            <section id="resultado" hidden>
+
+                <h3>Crucigrama generado</h3>
+
+                <p>Tu documento Word está listo.</p>
+
+                <a id="descargar" class="descarga">
+                    Descargar documento Word
+                </a>
+
+                <h4>Registro de ejecución</h4>
+
+                <div id="registros"></div>
+
+            </section>
+
+            <div id="error"
+                 role="alert"
+                 hidden></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        CrucigramIA · Proyecto formativo
+    </footer>
+
+</body>
+</html>
