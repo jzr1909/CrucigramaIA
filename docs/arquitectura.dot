@@ -1,1 +1,11 @@
-digraph G { graph [rankdir=TB,bgcolor="white",pad=.3,label="CrucigramIA | Arquitectura objetivo",labelloc=t,fontname="Arial",fontsize=20]; node [shape=box,style="rounded,filled",fillcolor="#eef3f8",color="#526579",fontname="Arial"]; edge [fontname="Arial",fontsize=10]; U[label="Usuario / interfaz FastAPI"]; C[label="Coordinador\nValidación y orquestación",fillcolor="#dbeafe"]; A[label="1. Analizador"]; B[label="2. Constructor de conceptos"]; D[label="3. Generador de crucigramas"]; W[label="4. Generador Word"]; IA[label="OpenAI / Whisper",shape=ellipse]; L[label="Logs",shape=cylinder]; U->C[label="PDF + MP3 + parámetros"]; C->U[label="Word + reporte"]; C->A[label="Solicitud"]; A->C[label="ResultadoAnalisis"]; C->B[label="Análisis + solicitud"]; B->C[label="ResultadoConceptos"]; C->D[label="Conceptos + solicitud"]; D->C[label="ResultadoCrucigrama"]; C->W[label="Crucigrama"]; W->C[label="ResultadoWord"]; A->IA[dir=both]; B->IA[dir=both]; C->L[label="Eventos"]; }
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.3,label="CrucigramIA | Arquitectura implementada",labelloc=t,fontname="Arial",fontsize=22,nodesep=.4,ranksep=.65];
+ node [shape=box,style="rounded,filled",fillcolor="#eef3f8",color="#526579",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9,color="#526579"];
+ U[label="Usuario / navegador\nHTML · CSS · JavaScript"]; API[label="FastAPI / Uvicorn\nCarga, validación y descarga"]; C[label="Coordinador\nOrquestación secuencial y Pydantic",fillcolor="#dbeafe"];
+ A[label="1. Analizador\nPyPDF + transcripción"]; B[label="2. Constructor\nSelección y pistas"]; D[label="3. Generador de crucigramas\nAlgoritmo local"]; W[label="4. Generador Word\npython-docx"];
+ IA[label="Gemini API\nAudio y generación JSON",shape=ellipse,fillcolor="#e2f3ec"]; S[label="ServicioIA\nGoogle GenAI / reintentos"]; L[label="Logs",shape=cylinder]; F[label="salidas/\nDOCX",shape=folder];
+ U->API[label="PDF + MP3 + parámetros"]; API->U[label="JSON / descarga"]; API->C[label="SolicitudCrucigrama"]; C->API[label="ResultadoFinal"];
+ C->A[label="Solicitud"]; A->C[label="ResultadoAnalisis"]; C->B[label="Análisis + solicitud"]; B->C[label="ResultadoConceptos"]; C->D[label="Conceptos + solicitud"]; D->C[label="ResultadoCrucigrama"]; C->W[label="Crucigrama"]; W->C[label="ResultadoWord"];
+ A->S[dir=both]; B->S[dir=both]; S->IA[dir=both]; C->L[label="Eventos"]; W->F[label="Guardar"]; F->API[label="Leer DOCX",constraint=false];
+ {rank=same; A; B; D; W;}
+}
