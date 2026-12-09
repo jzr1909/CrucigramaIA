@@ -236,7 +236,8 @@ Resultado obtenido durante el desarrollo:
 | Generador de crucigramas | 11 |
 | Generador de Word | 11 |
 | API REST | 10 |
-| Total | 51 |
+| Integracion | 7 |
+| Total | 58 |
 
 Las pruebas utilizan datos controlados y servicios simulados cuando corresponde, evitando depender de la disponibilidad de Gemini.
 

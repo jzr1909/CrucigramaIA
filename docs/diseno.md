@@ -127,7 +127,8 @@ La numeración se asigna por orden de fila y columna de las casillas iniciales. 
 | Crucigrama | 11 |
 | Word | 11 |
 | API | 10 |
-| Total | 51 |
+| Integracion | 7 |
+| Total | 58 |
 
 La ejecución reportada tardó 17,65 segundos; pip check no encontró conflictos. Las pruebas cubren validación, errores simulados, cruces, numeración, conservación de pistas, estructura DOCX y endpoints. No sustituyen una prueba completa de integración ni una inspección editorial.
 
